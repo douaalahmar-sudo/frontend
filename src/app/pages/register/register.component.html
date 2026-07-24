@@ -1,0 +1,77 @@
+<div style="display: flex; min-height: 100vh; align-items: center; justify-content: center; background-color: #f3f4f6; font-family: system-ui, sans-serif; padding: 20px; box-sizing: border-box;">
+  
+  <div style="width: 100%; max-width: 440px; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);">
+    
+    <div style="text-align: center; margin-bottom: 28px;">
+      <h2 style="font-size: 26px; font-weight: bold; color: #111827; margin: 0 0 6px 0;">Créer un compte</h2>
+      <p style="color: #6b7280; margin: 0; font-size: 14px;">Rejoignez l'espace opérationnel Knowledge Hub</p>
+    </div>
+    
+@if (errorMessage()) {
+  <div style="display: flex; align-items: center; gap: 10px; background-color: #fef2f2; color: #991b1b; padding: 12px; border-radius: 6px; font-size: 14px; margin-bottom: 20px; font-weight: 500; border-left: 4px solid #dc2626;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px; flex-shrink: 0;">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+    </svg>
+    <span>{{ errorMessage() }}</span>
+  </div>
+}
+
+    <form (ngSubmit) = "handleRegister()">
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;">Nom de l'entreprise</label>
+        <input type="text" name="company_name" [ngModel]="companyName()" (ngModelChange)="companyName.set($event)" required
+               style="width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 15px;"
+               placeholder="Knowledge Hub SARL">
+      </div>
+      
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;">Nom complet</label>
+        <input type="text" name="name" [ngModel]="name()" (ngModelChange)="name.set($event)" required
+               style="width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 15px;"
+               placeholder="Jean Dupont">
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;">Matricule</label>
+        <input type="text" name="matricule" [ngModel]="matricule()" (ngModelChange)="matricule.set($event)" required
+               style="width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 15px;"
+               placeholder="EMP-2026-XYZ">
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;">Adresse Email</label>
+        <input type="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event)" required
+               style="width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 15px;"
+               placeholder="nom@entreprise.com">
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;">Mot de passe</label>
+        <input type="password" name="password" [ngModel]="password()" (ngModelChange)="password.set($event)" required
+               style="width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 15px;"
+               placeholder="••••••••">
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px;">Confirmer le mot de passe</label>
+        <input type="password" name="passwordConfirmation" [ngModel]="passwordConfirmation()" (ngModelChange)="passwordConfirmation.set($event)" required
+               style="width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 15px;"
+               placeholder="••••••••">
+      </div>
+
+      <button type="submit" [disabled]="isLoading()"
+              style="width: 100%; background-color: #2563eb; color: white; padding: 12px; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer;">
+        {{ isLoading() ? 'Inscription en cours...' : 'S\'inscrire' }}
+      </button>
+
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: 14px; color: #4b5563;">
+      Déjà un compte ? 
+      <a routerLink="/login" style="color: #2563eb; text-decoration: none; font-weight: 600; margin-left: 4px;">Se connecter</a>
+    </div>
+
+  </div>
+
+</div>
